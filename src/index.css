@@ -1,0 +1,332 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #1a202c;
+  --muted: #a0aec0;
+  --border: #e2e8f0;
+  --blue: #4361ee;
+  --blue-dark: #3a56d4;
+  --green: #38a169;
+  --red: #e53e3e;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.dark {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --text: #e2e8f0;
+  --muted: #4a5568;
+  --border: #2d3748;
+  --blue: #5a7af5;
+  --blue-dark: #4361ee;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
+}
+.app {
+  min-height: 100vh;
+  background-color: var(--bg);
+  transition: background 0.2s;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background 0.2s, border-color 0.2s;
+}
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.header button {
+  padding: 8px 16px;
+  background-color: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.header button:hover {
+  background-color: var(--blue-dark);
+  transform: translateY(-1px);
+}
+.header button:active {
+  transform: translateY(0);
+}
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, border-color 0.2s;
+}
+.card h3 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.card.pocket-money {
+  border-left: 4px solid var(--green);
+}
+.card.pocket-money p {
+  color: var(--green);
+}
+.card.expense {
+  border-left: 4px solid var(--red);
+}
+.card.expense p {
+  color: var(--red);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, border-color 0.2s;
+}
+.form input,
+.form select {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.form input:focus,
+.form select:focus {
+  border-color: var(--blue);
+}
+.form input::placeholder {
+  color: var(--muted);
+}
+.form button {
+  padding: 11px;
+  background-color: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.form button:hover {
+  background-color: var(--blue-dark);
+  transform: translateY(-1px);
+}
+.form button:active {
+  transform: translateY(0);
+}
+.list-container {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, border-color 0.2s;
+}
+.list-container h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.list-container > p {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 0;
+  font-size: 0.9rem;
+}
+.transaction + .transaction {
+  margin-top: 10px;
+}
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.transaction:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow);
+}
+.transaction.pocket-money {
+  background-color: #f0fff4;
+  border-color: #9ae6b4;
+}
+.dark .transaction.pocket-money {
+  background-color: #1a2e22;
+  border-color: #276749;
+}
+.transaction.expense {
+  background-color: #fff5f5;
+  border-color: #feb2b2;
+}
+.dark .transaction.expense {
+  background-color: #2d1515;
+  border-color: #9b2c2c;
+}
+.transaction > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.transaction h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.transaction p {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.transaction.pocket-money p { color: #276749; }
+.dark .transaction.pocket-money p { color: #68d391; }
+.transaction.expense p { color: #9b2c2c; }
+.dark .transaction.expense p { color: #fc8181; }
+.transaction button {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  background-color: #fff5f5;
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.dark .transaction button {
+  background-color: #2d1515;
+  color: #fc8181;
+  border-color: #fc8181;
+}
+.transaction button:hover {
+  background-color: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+@media (max-width: 480px) {
+  .balance-grid {
+    grid-template-columns: 1fr;
+  }
+  .header h1 {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    padding: 20px 14px 40px;
+    gap: 18px;
+  }
+  .balance-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 14px;
+  }
+  .card p {
+    font-size: 1.1rem;
+  }
+  .form {
+    padding: 16px;
+  }
+  .list-container {
+    padding: 16px;
+  }
+  .transaction {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .transaction button {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .header button {
+    width: 100%;
+  }
+  .header h1 {
+    font-size: 1rem;
+  }
+  .container {
+    padding: 16px 12px 32px;
+  }
+  .form input,
+  .form select,
+  .form button {
+    font-size: 0.85rem;
+  }
+  .transaction h4 {
+    font-size: 0.85rem;
+  }
+  .transaction p {
+    font-size: 0.8rem;
+  }
+}
